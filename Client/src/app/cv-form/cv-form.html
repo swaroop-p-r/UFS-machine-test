@@ -1,0 +1,50 @@
+<p>cv-form works!</p>
+<form [formGroup]="cvForm" (ngSubmit)="onSubmit()">
+  <div class="personal-info">
+    <label>Name</label>
+    <input formControlName="name" type="text" />
+    <label>Email</label>
+    <input formControlName="email" type="email" />
+    <label>Phone</label>
+    <input formControlName="phone" type="text" />
+    <label>Summary</label>
+    <textarea formControlName="summary"></textarea>
+  </div>
+
+  <div formArrayName="experiences">
+    <div *ngFor="let exp of experiences.controls; let i = index" [formGroupName]="i">
+      <label>Company</label>
+      <input formControlName="company" type="text"/>
+      <label>Role</label>
+      <input formControlName="role" type="text"/>
+      <label>Start Date</label>
+      <input formControlName="start" type="date"/>
+      <label>End Date</label>
+      <input formControlName="end" type="date"/>
+      <button type="button" (click)="removeExperience(i)">Remove</button>
+    </div>
+    <button type="button" (click)="addExperience()">Add Experience</button>
+  </div>
+
+  <div formArrayName="education">
+    <div *ngFor="let edu of education.controls; let i = index" [formGroupName]="i">
+      <label>College</label>
+      <input formControlName="college" type="text"/>
+      <label>Degree</label>
+      <input formControlName="degree" type="text"/>
+      <label>Start Date</label>
+      <input formControlName="start" type="date"/>
+      <label>End Date</label>
+      <input formControlName="end" type="date"/>
+      <button type="button" (click)="removeEducation(i)">Remove</button>
+    </div>
+    <button type="button" (click)="addEducation()">Add Education</button>
+  </div>
+
+  <div class="skills">
+    <label>Skills</label>
+    <input formControlName="skills" placeholder="Separate by comma"/>
+  </div>
+
+  <button type="submit" [disabled]="cvForm.invalid">Add User</button>
+</form>
